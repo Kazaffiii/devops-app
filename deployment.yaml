@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: devops-app
+  name: devops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-app
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: devops-app
+    spec:
+      containers:
+      - image: devops-app
+        imagePullPolicy: Never
+        name: devops-app
+        ports:
+        - containerPort: 5000
+        resources: {}
+status: {}
